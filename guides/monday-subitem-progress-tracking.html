@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>monday.com Subitem Progress Tracking & Status Sync — ClearSubitems</title>
+  <meta name="description" content="Keep parent items and subitems automatically in sync on monday.com. Track % Done in a real parent column and automate bidirectional parent-subitem status updates." />
+  <link rel="canonical" href="https://dayinportugal-coder.github.io/clearsubitems-docs/guides/monday-subitem-progress-tracking.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="monday.com Subitem Progress Tracking & Status Sync — ClearSubitems" />
+  <meta property="og:description" content="Keep parent items and subitems automatically in sync on monday.com. Track % Done in a real parent column and automate bidirectional parent-subitem status updates." />
+  <meta property="og:url" content="https://dayinportugal-coder.github.io/clearsubitems-docs/guides/monday-subitem-progress-tracking.html" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="stylesheet" href="../guides.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"monday.com Subitem Progress Tracking & Bidirectional Status Sync Guide","description":"Keep parent items and subitems automatically in sync on monday.com. Track % Done in a real parent column and automate bidirectional parent-subitem status updates.","datePublished":"2026-12-20","dateModified":"2026-12-20","author":{"@type":"Person","name":"Pedro Carvalho"},"publisher":{"@type":"Organization","name":"Pedro Carvalho Apps"},"mainEntityOfPage":"https://dayinportugal-coder.github.io/clearsubitems-docs/guides/monday-subitem-progress-tracking.html"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does bidirectional status sync work on the Starter plan?","acceptedAnswer":{"@type":"Answer","text":"Yes. Bidirectional status sync and all rollup aggregations (including PERCENT_DONE) are included on Starter ($19/mo), Pro ($39/mo), and Scale ($69/mo)."}},{"@type":"Question","name":"What is the difference between the Workflow Assistant and Sidekick Tool actions?","acceptedAnswer":{"@type":"Answer","text":"The Workflow Assistant in Board View is available on all plans. Sidekick Tool actions are included on the Pro and Scale plans."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ClearSubitems","item":"https://dayinportugal-coder.github.io/clearsubitems-docs/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://dayinportugal-coder.github.io/clearsubitems-docs/guides/"},{"@type":"ListItem","position":3,"name":"monday.com Subitem Progress Tracking & Bidirectional Status Sync Guide","item":"https://dayinportugal-coder.github.io/clearsubitems-docs/guides/monday-subitem-progress-tracking.html"}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">CS</span>
+      <span>ClearSubitems</span>
+      <span class="brand-sub">for monday.com</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="../index.html">Overview</a>
+      <a href="../how-to-use.html">How to Use</a>
+      <a href="../guides/index.html" aria-current="page">Guides</a>
+      <a href="../demo.html">Demo</a>
+      <a href="../pricing.html">Pricing</a>
+      <a href="../support.html">Support</a>
+    </nav>
+  </div>
+</header>
+<main class="container">
+  <div class="breadcrumb"><a href="../index.html">ClearSubitems</a> / <a href="./index.html">Guides</a></div>
+  <span class="eyebrow">monday.com Status Sync Guide</span>
+  <h1>monday.com Subitem Progress Tracking & Bidirectional Status Sync Guide</h1>
+  <p class="lead">When subitems are all marked Done but the parent item still says Working on it, leadership dashboards lose trust. Combine real-column % Done rollups with bidirectional status sync to keep every board accurate.</p>
+  <div class="meta">Updated December 20, 2026 &middot; ClearSubitems for monday.com &middot; Hosted on monday code</div>
+
+  
+  <h2>Why parent and subitem statuses drift out of sync</h2>
+  <p>Teams execute daily work at the subitem level, while managers review boards at the parent item level. Without automated synchronization, two failure modes happen every week:</p>
+  <ul>
+    <li><strong>Stale parent items:</strong> Every subitem is completed, yet the parent item stays <em>Working on it</em> until someone updates it manually before a standup.</li>
+    <li><strong>Orphaned subitems:</strong> A manager cancels or marks a parent item <em>Done</em>, leaving half-finished subitems open in team members' My Work queues.</li>
+  </ul>
+
+  <h2>Two mechanisms that keep boards 100% accurate</h2>
+  <h3>1. Real-column <code>PERCENT_DONE</code> rollup</h3>
+  <p>Use ClearSubitems' <code>PERCENT_DONE</code> aggregation to calculate the exact percentage of completed subitems and write that number directly into a standard <strong>Numbers</strong> column on the parent item. You can sort, filter, chart, and trigger automations on completion percentage without mirror-column restrictions.</p>
+
+  <h3>2. Bidirectional parent &harr; subitem status sync</h3>
+  <p>Configure ClearSubitems status sync rules so that:</p>
+  <ul>
+    <li><strong>Subitems &rarr; Parent:</strong> When all subitems reach your completion status (e.g., <em>Done</em>), the parent item automatically advances to <em>Done</em>. When any subitem moves to <em>Stuck</em> or <em>Working on it</em>, the parent status reflects active work.</li>
+    <li><strong>Parent &rarr; Subitems:</strong> When a parent item is marked <em>Done</em> or <em>Cancelled</em>, subitems can be synchronized so open subitems don't linger in assignees' queues.</li>
+  </ul>
+
+  <h2>Faster setup with the Workflow Assistant</h2>
+  <p>ClearSubitems includes a built-in <strong>Workflow Assistant</strong> directly inside the Board View (and Sidekick Tool actions on Pro and Scale plans) so team leads can inspect rules, review setup steps, and standardize subitem workflows across boards without digging through scattered automation menus.</p>
+
+  <div class="callout">
+    <strong>Recommended board blueprint:</strong> Use a saved <strong>Subitem Template</strong> to generate the work breakdown on item creation, a <strong>PERCENT_DONE</strong> rollup into a real Numbers column for executive visibility, and <strong>Bidirectional Status Sync</strong> so parent statuses stay truthful automatically.
+  </div>
+
+  <h2>Related guides</h2>
+  <ul>
+    <li><a href="./monday-subitem-rollup.html">How to Roll Up monday.com Subitems into Real Parent Columns</a></li>
+    <li><a href="./monday-subitem-templates.html">monday.com Subitem Templates: Auto-Create Repeatable Subitems</a></li>
+  </ul>
+
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq-item"><h3>Does bidirectional status sync work on the Starter plan?</h3><p>Yes. Bidirectional status sync and all rollup aggregations (including PERCENT_DONE) are included on Starter ($19/mo), Pro ($39/mo), and Scale ($69/mo).</p></div>
+  <div class="faq-item"><h3>What is the difference between the Workflow Assistant and Sidekick Tool actions?</h3><p>The Workflow Assistant in Board View is available on all plans. Sidekick Tool actions are included on the Pro and Scale plans.</p></div>
+
+  <div class="cta-box">
+    <h2>Try ClearSubitems on your monday.com board</h2>
+    <p>Start with a 14-day free trial (Starter $19/mo, Pro $39/mo, Scale $69/mo — billed through monday.com). Hosted natively on monday code with no separate external account required.</p>
+    <div class="cta-actions">
+      <a class="btn btn-primary" href="https://auth.monday.com/oauth2/authorize?client_id=19cf9ce48cc50324c1c4ade8d65b4d6a&response_type=install">Install on monday.com</a>
+      <a class="btn btn-secondary" href="../demo.html">Watch 60-second demo</a>
+      <a class="btn btn-secondary" href="../pricing.html">View pricing</a>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-links">
+      <a href="../index.html">Overview</a>
+      <a href="../how-to-use.html">How to Use</a>
+      <a href="../guides/index.html">Guides</a>
+      <a href="../pricing.html">Pricing</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../terms.html">Terms</a>
+      <a href="../support.html">Support</a>
+    </div>
+    <div>More B2B apps by Pedro Carvalho Apps:
+      <a href="https://dayinportugal-coder.github.io/epicpivot/">EpicPivot (Jira)</a> &middot;
+      <a href="https://dayinportugal-coder.github.io/clearapprove/">ClearApprove (Confluence)</a> &middot;
+      <a href="https://dayinportugal-coder.github.io/clearsla/">ClearSLA (Jira &amp; JSM)</a> &middot;
+      <a href="https://dayinportugal-coder.github.io/clearcheck/">ClearCheck (Jira)</a>
+    </div>
+    <div>Vendor: Pedro Carvalho &middot; <a href="mailto:dayinportugal@gmail.com">dayinportugal@gmail.com</a></div>
+  </div>
+</footer>
+</body>
+</html>

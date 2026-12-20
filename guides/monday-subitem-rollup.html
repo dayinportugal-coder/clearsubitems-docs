@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>monday.com Subitem Rollup to Real Parent Columns (Not Mirror Columns) — ClearSubitems</title>
+  <meta name="description" content="Stop fighting monday.com subitem mirror column limitations. Learn how to roll up SUM, AVG, MIN, MAX, COUNT, and % Done from subitems directly into real parent Numbers or Text columns." />
+  <link rel="canonical" href="https://dayinportugal-coder.github.io/clearsubitems-docs/guides/monday-subitem-rollup.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="monday.com Subitem Rollup to Real Parent Columns (Not Mirror Columns) — ClearSubitems" />
+  <meta property="og:description" content="Stop fighting monday.com subitem mirror column limitations. Learn how to roll up SUM, AVG, MIN, MAX, COUNT, and % Done from subitems directly into real parent Numbers or Text columns." />
+  <meta property="og:url" content="https://dayinportugal-coder.github.io/clearsubitems-docs/guides/monday-subitem-rollup.html" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="stylesheet" href="../guides.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"How to Roll Up monday.com Subitems into Real Parent Columns","description":"Stop fighting monday.com subitem mirror column limitations. Learn how to roll up SUM, AVG, MIN, MAX, COUNT, and % Done from subitems directly into real parent Numbers or Text columns.","datePublished":"2026-12-20","dateModified":"2026-12-20","author":{"@type":"Person","name":"Pedro Carvalho"},"publisher":{"@type":"Organization","name":"Pedro Carvalho Apps"},"mainEntityOfPage":"https://dayinportugal-coder.github.io/clearsubitems-docs/guides/monday-subitem-rollup.html"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why shouldn't I target a Mirror column with ClearSubitems rollups?","acceptedAnswer":{"@type":"Answer","text":"Mirror columns in monday.com are virtual read-only projections. Writing rollup results into a standard Numbers or Text column on the parent board ensures the value is stored natively and works with automations, formulas, dashboards, and exports."}},{"@type":"Question","name":"Which rollup aggregations does ClearSubitems support?","acceptedAnswer":{"@type":"Answer","text":"ClearSubitems supports SUM, AVG, MIN, MAX, COUNT, and PERCENT_DONE on all plans (Starter, Pro, and Scale)."}},{"@type":"Question","name":"Does ClearSubitems send my board data to an external server?","acceptedAnswer":{"@type":"Answer","text":"No. ClearSubitems is hosted on monday code inside monday.com's infrastructure."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ClearSubitems","item":"https://dayinportugal-coder.github.io/clearsubitems-docs/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://dayinportugal-coder.github.io/clearsubitems-docs/guides/"},{"@type":"ListItem","position":3,"name":"How to Roll Up monday.com Subitems into Real Parent Columns","item":"https://dayinportugal-coder.github.io/clearsubitems-docs/guides/monday-subitem-rollup.html"}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">CS</span>
+      <span>ClearSubitems</span>
+      <span class="brand-sub">for monday.com</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="../index.html">Overview</a>
+      <a href="../how-to-use.html">How to Use</a>
+      <a href="../guides/index.html" aria-current="page">Guides</a>
+      <a href="../demo.html">Demo</a>
+      <a href="../pricing.html">Pricing</a>
+      <a href="../support.html">Support</a>
+    </nav>
+  </div>
+</header>
+<main class="container">
+  <div class="breadcrumb"><a href="../index.html">ClearSubitems</a> / <a href="./index.html">Guides</a></div>
+  <span class="eyebrow">monday.com Rollup Guide</span>
+  <h1>How to Roll Up monday.com Subitems into Real Parent Columns</h1>
+  <p class="lead">Native monday.com subitem summary columns behave like mirror columns — which breaks automations, dashboard widgets, and external integrations. Here is how to write subitem rollups directly into standard parent columns.</p>
+  <div class="meta">Updated December 20, 2026 &middot; ClearSubitems for monday.com &middot; Hosted on monday code</div>
+
+  
+  <h2>Why native monday.com subitem summary columns hit a wall</h2>
+  <p>When you click <em>Show Summary on Parent Item</em> on a monday.com subitem column, monday.com creates a virtual mirror-like summary column on the parent board. It looks fine visually, but operations teams quickly run into four blockers:</p>
+  <ul>
+    <li><strong>Automation triggers ignore it:</strong> Standard monday.com automations such as "When Numbers column exceeds X, notify project manager" cannot trigger reliably on a subitem summary column.</li>
+    <li><strong>Cross-board reporting breaks:</strong> Connect Boards and executive dashboards frequently struggle to aggregate nested mirror/summary values cleanly.</li>
+    <li><strong>API and webhook consumers see empty or nested structures:</strong> Zapier, Make, and custom scripts expect a real Numbers or Text column on the parent item.</li>
+    <li><strong>No flexible aggregation choice per rule:</strong> Teams often need both total hours (<code>SUM</code>) and completion percentage (<code>PERCENT_DONE</code>) stored as real numeric values on the same parent item.</li>
+  </ul>
+
+  <h2>Native Subitem Summary vs. ClearSubitems Real-Column Rollup</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Capability</th>
+          <th>Native Subitem Summary</th>
+          <th>ClearSubitems Rollup</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Target column type on parent board</td>
+          <td>Read-only virtual summary / mirror</td>
+          <td>Real standard <strong>Numbers</strong> or <strong>Text</strong> column</td>
+        </tr>
+        <tr>
+          <td>Usable in native monday.com automations</td>
+          <td>Limited / unsupported for many triggers</td>
+          <td>Yes — behaves like any standard column</td>
+        </tr>
+        <tr>
+          <td>Supported aggregations</td>
+          <td>Basic visual summary</td>
+          <td><code>SUM</code>, <code>AVG</code>, <code>MIN</code>, <code>MAX</code>, <code>COUNT</code>, <code>PERCENT_DONE</code></td>
+        </tr>
+        <tr>
+          <td>Usable in dashboards, exports &amp; APIs</td>
+          <td>Partial / inconsistent</td>
+          <td>Full support across dashboards, Excel export, and APIs</td>
+        </tr>
+        <tr>
+          <td>Hosting &amp; data boundary</td>
+          <td>monday.com</td>
+          <td>Hosted on <strong>monday code</strong> inside monday.com infrastructure</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Step-by-step: Set up a real-column rollup in 2 minutes</h2>
+  <ol>
+    <li><strong>Add a standard target column on the parent board:</strong> Create a standard <strong>Numbers</strong> column (for <code>SUM</code>, <code>AVG</code>, <code>MIN</code>, <code>MAX</code>, <code>COUNT</code>, or <code>PERCENT_DONE</code>) or a <strong>Text</strong> column. Do not use a Mirror column as the target.</li>
+    <li><strong>Add the ClearSubitems Board View:</strong> Click <strong>+</strong> next to your board views, choose <strong>Apps</strong>, and select <strong>ClearSubitems</strong>.</li>
+    <li><strong>Record your rollup rule:</strong> In the <strong>Rollup to Real Columns</strong> tab, pick your aggregation function (for example, <code>SUM</code> for subitem budget or hours, or <code>PERCENT_DONE</code> for completion), and enter the source subitem column ID and target parent column ID.</li>
+    <li><strong>Connect the integration recipe:</strong> Open your board's <strong>Integrate</strong> center, select the ClearSubitems rollup recipe, and bind it to subitem creation or column changes so the parent column updates automatically.</li>
+  </ol>
+
+  <div class="callout">
+    <strong>Pro tip for agency and PMO boards:</strong> Pair a <code>SUM</code> rollup (Total Subitem Hours &rarr; Parent Budget Used) with a native monday.com automation: <em>"When Parent Budget Used changes and is greater than Planned Budget, notify the Account Lead."</em> Because ClearSubitems writes to a real Numbers column, the alert fires reliably every time.
+  </div>
+
+  <h2>Related guides</h2>
+  <ul>
+    <li><a href="./monday-subitem-templates.html">monday.com Subitem Templates: Auto-Create Repeatable Subitems</a></li>
+    <li><a href="./monday-subitem-progress-tracking.html">Subitem Progress Tracking &amp; Bidirectional Status Sync</a></li>
+  </ul>
+
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq-item"><h3>Why shouldn't I target a Mirror column with ClearSubitems rollups?</h3><p>Mirror columns in monday.com are virtual read-only projections. Writing rollup results into a standard Numbers or Text column on the parent board ensures the value is stored natively and works with automations, formulas, dashboards, and exports.</p></div>
+  <div class="faq-item"><h3>Which rollup aggregations does ClearSubitems support?</h3><p>ClearSubitems supports SUM, AVG, MIN, MAX, COUNT, and PERCENT_DONE on all plans (Starter, Pro, and Scale).</p></div>
+  <div class="faq-item"><h3>Does ClearSubitems send my board data to an external server?</h3><p>No. ClearSubitems is hosted on monday code inside monday.com's infrastructure.</p></div>
+
+  <div class="cta-box">
+    <h2>Try ClearSubitems on your monday.com board</h2>
+    <p>Start with a 14-day free trial (Starter $19/mo, Pro $39/mo, Scale $69/mo — billed through monday.com). Hosted natively on monday code with no separate external account required.</p>
+    <div class="cta-actions">
+      <a class="btn btn-primary" href="https://auth.monday.com/oauth2/authorize?client_id=19cf9ce48cc50324c1c4ade8d65b4d6a&response_type=install">Install on monday.com</a>
+      <a class="btn btn-secondary" href="../demo.html">Watch 60-second demo</a>
+      <a class="btn btn-secondary" href="../pricing.html">View pricing</a>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-links">
+      <a href="../index.html">Overview</a>
+      <a href="../how-to-use.html">How to Use</a>
+      <a href="../guides/index.html">Guides</a>
+      <a href="../pricing.html">Pricing</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../terms.html">Terms</a>
+      <a href="../support.html">Support</a>
+    </div>
+    <div>More B2B apps by Pedro Carvalho Apps:
+      <a href="https://dayinportugal-coder.github.io/epicpivot/">EpicPivot (Jira)</a> &middot;
+      <a href="https://dayinportugal-coder.github.io/clearapprove/">ClearApprove (Confluence)</a> &middot;
+      <a href="https://dayinportugal-coder.github.io/clearsla/">ClearSLA (Jira &amp; JSM)</a> &middot;
+      <a href="https://dayinportugal-coder.github.io/clearcheck/">ClearCheck (Jira)</a>
+    </div>
+    <div>Vendor: Pedro Carvalho &middot; <a href="mailto:dayinportugal@gmail.com">dayinportugal@gmail.com</a></div>
+  </div>
+</footer>
+</body>
+</html>

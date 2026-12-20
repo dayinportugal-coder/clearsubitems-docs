@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>monday.com Subitem Templates: Auto-Create Repeatable Checklists — ClearSubitems</title>
+  <meta name="description" content="Stop manually recreating subitems for every new client, project, or sprint. Build reusable monday.com subitem templates with JSON column defaults and trigger them automatically." />
+  <link rel="canonical" href="https://dayinportugal-coder.github.io/clearsubitems-docs/guides/monday-subitem-templates.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="monday.com Subitem Templates: Auto-Create Repeatable Checklists — ClearSubitems" />
+  <meta property="og:description" content="Stop manually recreating subitems for every new client, project, or sprint. Build reusable monday.com subitem templates with JSON column defaults and trigger them automatically." />
+  <meta property="og:url" content="https://dayinportugal-coder.github.io/clearsubitems-docs/guides/monday-subitem-templates.html" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="stylesheet" href="../guides.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"monday.com Subitem Templates: Auto-Create Repeatable Subitems on Any Board","description":"Stop manually recreating subitems for every new client, project, or sprint. Build reusable monday.com subitem templates with JSON column defaults and trigger them automatically.","datePublished":"2026-12-20","dateModified":"2026-12-20","author":{"@type":"Person","name":"Pedro Carvalho"},"publisher":{"@type":"Organization","name":"Pedro Carvalho Apps"},"mainEntityOfPage":"https://dayinportugal-coder.github.io/clearsubitems-docs/guides/monday-subitem-templates.html"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Can I trigger different subitem templates based on a status column value?","acceptedAnswer":{"@type":"Answer","text":"Yes. In monday.com's Integrate center, pair ClearSubitems' template recipe with a status-change trigger so different statuses apply different saved templates."}},{"@type":"Question","name":"How many templates are included in each plan?","acceptedAnswer":{"@type":"Answer","text":"Starter ($19/mo) includes up to 5 templates, Pro ($39/mo) includes up to 25 templates, and Scale ($69/mo) includes unlimited templates. Every plan starts with a 14-day free trial."}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"ClearSubitems","item":"https://dayinportugal-coder.github.io/clearsubitems-docs/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://dayinportugal-coder.github.io/clearsubitems-docs/guides/"},{"@type":"ListItem","position":3,"name":"monday.com Subitem Templates: Auto-Create Repeatable Subitems on Any Board","item":"https://dayinportugal-coder.github.io/clearsubitems-docs/guides/monday-subitem-templates.html"}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark">CS</span>
+      <span>ClearSubitems</span>
+      <span class="brand-sub">for monday.com</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="../index.html">Overview</a>
+      <a href="../how-to-use.html">How to Use</a>
+      <a href="../guides/index.html" aria-current="page">Guides</a>
+      <a href="../demo.html">Demo</a>
+      <a href="../pricing.html">Pricing</a>
+      <a href="../support.html">Support</a>
+    </nav>
+  </div>
+</header>
+<main class="container">
+  <div class="breadcrumb"><a href="../index.html">ClearSubitems</a> / <a href="./index.html">Guides</a></div>
+  <span class="eyebrow">monday.com Templates Guide</span>
+  <h1>monday.com Subitem Templates: Auto-Create Repeatable Subitems on Any Board</h1>
+  <p class="lead">If your team repeats the same 8 to 20 subitems for every client onboarding, campaign launch, or sprint deliverable, chaining native automations quickly becomes unmaintainable. Here is how reusable subitem templates fix it.</p>
+  <div class="meta">Updated December 20, 2026 &middot; ClearSubitems for monday.com &middot; Hosted on monday code</div>
+
+  
+  <h2>The problem with native monday.com subitem automations</h2>
+  <p>In standard monday.com, creating a 10-step subitem checklist when a new parent item is added requires creating and maintaining 10 separate "create subitem" automation actions — and duplicating that work across every board or workflow variation. When your SOP changes, someone has to edit every automation recipe by hand.</p>
+
+  <h2>How reusable subitem templates work in ClearSubitems</h2>
+  <p>ClearSubitems stores named, reusable subitem templates directly inside your board view and exposes them to monday.com's <strong>Integrate</strong> center. Update a template once, and every future trigger creates the updated subitem list automatically.</p>
+  <ul>
+    <li><strong>JSON column defaults per subitem:</strong> Pre-populate initial values such as status, priority, or owner defaults using clean JSON (for example, <code>{"status":"Working on it"}</code>).</li>
+    <li><strong>Trigger on item creation or status change:</strong> Fire the template when a deal moves to <em>Closed Won</em>, when a new sprint item is created, or when a deliverable enters <em>QA</em>.</li>
+    <li><strong>Scale with your team:</strong> Starter includes up to 5 saved templates (500 monthly automation runs), Pro includes up to 25 templates (5,000 runs), and Scale includes unlimited templates (25,000 runs).</li>
+  </ul>
+
+  <h2>Example: Client Onboarding Subitem Template</h2>
+  <pre><code>Template: SaaS Client Onboarding (6 Subitems)
+1. Kickoff call scheduled        | {"status": "Working on it"}
+2. Workspace &amp; SSO provisioned   | {"status": "Not Started"}
+3. Data import validated         | {"status": "Not Started"}
+4. Admin training delivered      | {"status": "Not Started"}
+5. Go-live sign-off collected    | {"status": "Not Started"}
+6. 30-day health check booked    | {"status": "Not Started"}</code></pre>
+
+  <h2>Manual Automations vs. ClearSubitems Templates</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Workflow Requirement</th>
+          <th>Chained Native Automations</th>
+          <th>ClearSubitems Templates</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Updating a 12-step SOP</td>
+          <td>Edit 12 automation actions manually</td>
+          <td>Edit 1 saved template in the Board View</td>
+        </tr>
+        <tr>
+          <td>Multiple templates on one board</td>
+          <td>Cluttered automation list</td>
+          <td>Select saved template from dropdown in Integrate center</td>
+        </tr>
+        <tr>
+          <td>Pre-filling subitem column values</td>
+          <td>Click-heavy per action</td>
+          <td>Structured JSON column defaults per subitem</td>
+        </tr>
+        <tr>
+          <td>Pair with rollups &amp; status sync</td>
+          <td>Requires separate workarounds</td>
+          <td>Built into the same app</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Step-by-step setup</h2>
+  <ol>
+    <li>Open the <strong>ClearSubitems</strong> Board View and go to the <strong>Subitem Templates</strong> tab.</li>
+    <li>Give your template a clear name (for example, <em>Client Onboarding</em> or <em>Release QA</em>), add optional notes, and list your subitems with optional JSON column defaults.</li>
+    <li>Click <strong>Save template</strong>.</li>
+    <li>Open your board's <strong>Integrate</strong> center, choose the ClearSubitems template recipe, select your saved template from the dropdown, and choose your trigger.</li>
+  </ol>
+
+  <h2>Related guides</h2>
+  <ul>
+    <li><a href="./monday-subitem-rollup.html">How to Roll Up monday.com Subitems into Real Parent Columns</a></li>
+    <li><a href="./monday-subitem-progress-tracking.html">Subitem Progress Tracking &amp; Bidirectional Status Sync</a></li>
+  </ul>
+
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq-item"><h3>Can I trigger different subitem templates based on a status column value?</h3><p>Yes. In monday.com's Integrate center, pair ClearSubitems' template recipe with a status-change trigger so different statuses apply different saved templates.</p></div>
+  <div class="faq-item"><h3>How many templates are included in each plan?</h3><p>Starter ($19/mo) includes up to 5 templates, Pro ($39/mo) includes up to 25 templates, and Scale ($69/mo) includes unlimited templates. Every plan starts with a 14-day free trial.</p></div>
+
+  <div class="cta-box">
+    <h2>Try ClearSubitems on your monday.com board</h2>
+    <p>Start with a 14-day free trial (Starter $19/mo, Pro $39/mo, Scale $69/mo — billed through monday.com). Hosted natively on monday code with no separate external account required.</p>
+    <div class="cta-actions">
+      <a class="btn btn-primary" href="https://auth.monday.com/oauth2/authorize?client_id=19cf9ce48cc50324c1c4ade8d65b4d6a&response_type=install">Install on monday.com</a>
+      <a class="btn btn-secondary" href="../demo.html">Watch 60-second demo</a>
+      <a class="btn btn-secondary" href="../pricing.html">View pricing</a>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-links">
+      <a href="../index.html">Overview</a>
+      <a href="../how-to-use.html">How to Use</a>
+      <a href="../guides/index.html">Guides</a>
+      <a href="../pricing.html">Pricing</a>
+      <a href="../privacy.html">Privacy</a>
+      <a href="../terms.html">Terms</a>
+      <a href="../support.html">Support</a>
+    </div>
+    <div>More B2B apps by Pedro Carvalho Apps:
+      <a href="https://dayinportugal-coder.github.io/epicpivot/">EpicPivot (Jira)</a> &middot;
+      <a href="https://dayinportugal-coder.github.io/clearapprove/">ClearApprove (Confluence)</a> &middot;
+      <a href="https://dayinportugal-coder.github.io/clearsla/">ClearSLA (Jira &amp; JSM)</a> &middot;
+      <a href="https://dayinportugal-coder.github.io/clearcheck/">ClearCheck (Jira)</a>
+    </div>
+    <div>Vendor: Pedro Carvalho &middot; <a href="mailto:dayinportugal@gmail.com">dayinportugal@gmail.com</a></div>
+  </div>
+</footer>
+</body>
+</html>
