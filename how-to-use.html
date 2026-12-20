@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How to Use — ClearSubitems</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #323338; background: #ffffff; margin: 0; line-height: 1.6; }
+    main { max-width: 780px; margin: 40px auto; padding: 0 20px 60px; }
+    h1 { font-size: 26px; margin-bottom: 6px; color: #0f172a; }
+    h2 { font-size: 18px; margin-top: 28px; border-bottom: 1px solid #e6e9ef; padding-bottom: 6px; color: #0f172a; }
+    p, li { font-size: 15px; }
+    .meta { color: #676879; font-size: 13px; margin-bottom: 24px; }
+    a { color: #0073ea; }
+    nav { margin-bottom: 28px; font-size: 14px; display: flex; flex-wrap: wrap; gap: 14px; padding-bottom: 12px; border-bottom: 1px solid #e6e9ef; }
+    nav a { text-decoration: none; font-weight: 500; }
+    nav a:hover { text-decoration: underline; }
+    code { background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 13px; }
+    .plan-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 24px 0; }
+    @media (max-width: 700px) { .plan-grid { grid-template-columns: 1fr; } }
+    .plan-card { border: 1px solid #d0d4e4; border-radius: 8px; padding: 18px; background: #fafbfc; }
+    .plan-card.featured { border-color: #10b981; background: #ffffff; }
+    .plan-name { font-size: 17px; font-weight: 600; color: #0f172a; margin: 0 0 4px; }
+    .plan-price { font-size: 24px; font-weight: 700; color: #0f172a; margin: 0 0 12px; }
+    .plan-price span { font-size: 14px; font-weight: 400; color: #676879; }
+    .plan-card ul { padding-left: 18px; margin: 0; }
+    .plan-card li { font-size: 14px; margin-bottom: 6px; }
+    .note { background: #f6f7fb; border-left: 3px solid #10b981; padding: 12px 14px; border-radius: 4px; font-size: 14px; margin: 18px 0; }
+</style>
+</head>
+<body>
+  <main>
+    <nav>
+      <a href="./index.html">Overview</a>
+      <a href="./how-to-use.html">How to Use</a>
+      <a href="./pricing.html">Pricing</a>
+      <a href="./privacy.html">Privacy Policy</a>
+      <a href="./terms.html">Terms of Service</a>
+      <a href="./support.html">Support</a>
+    </nav>
+    <h1>How to Use ClearSubitems</h1>
+    <p class="meta">ClearSubitems for monday.com &middot; Vendor: Pedro Carvalho &middot; Last updated: December 20, 2026</p>
+
+    <h2>1. Install the App</h2>
+    <ol>
+      <li>Install <strong>ClearSubitems</strong> from the monday.com App Marketplace and grant the requested board permissions.</li>
+      <li>A 14-day free trial starts automatically when the app is added to your account.</li>
+    </ol>
+
+    <h2>2. Add the ClearSubitems Board View</h2>
+    <ol>
+      <li>Open any board where you manage items with subitems.</li>
+      <li>Click <strong>+</strong> next to your board views, choose <strong>Apps</strong>, and select <strong>ClearSubitems</strong>.</li>
+      <li>On first open, review the short Welcome overview and click <strong>Get started</strong>. You can reopen it anytime using the <strong>Guide</strong> link in the top right.</li>
+    </ol>
+
+    <h2>3. Create and Apply Subitem Templates</h2>
+    <ol>
+      <li>In the <strong>Subitem Templates</strong> tab, enter a template name, optional notes, and one or more subitems (with optional JSON column defaults such as <code>{"status":"Working on it"}</code>).</li>
+      <li>Click <strong>Save template</strong>.</li>
+      <li>Open your board's <strong>Integrate</strong> center, select the ClearSubitems integration recipe for applying a template, pick your saved template from the dropdown, and choose the trigger (for example, when an item is created or its status changes).</li>
+    </ol>
+
+    <h2>4. Configure Rollup to Real Columns</h2>
+    <ol>
+      <li>Add a standard <strong>Numbers</strong> (or <strong>Text</strong>) column on your parent board to hold the calculated total. Avoid using a Mirror column as the target.</li>
+      <li>In the <strong>Rollup to Real Columns</strong> tab, record your rollup rule reference with the aggregation (<code>SUM</code>, <code>AVG</code>, <code>MIN</code>, <code>MAX</code>, <code>COUNT</code>, or <code>PERCENT_DONE</code>), source subitem column ID, and target parent column ID.</li>
+      <li>Wire the matching ClearSubitems rollup recipe in the board's <strong>Integrate</strong> center so parent values recalculate whenever subitems change.</li>
+    </ol>
+
+    <h2>5. Enable Status Sync</h2>
+    <ol>
+      <li>In the <strong>Status Sync</strong> tab, choose a mode:
+        <ul>
+          <li><code>all_match</code>: update the parent when every subitem matches a status (for example, all subitems reach Done).</li>
+          <li><code>any_match</code>: update the parent as soon as any subitem hits a status (for example, Stuck).</li>
+          <li><code>cascade_to_subitems</code>: copy a parent status change down to all subitems.</li>
+        </ul>
+      </li>
+      <li>Wire the matching ClearSubitems status sync recipe in the board's <strong>Integrate</strong> center. ClearSubitems skips redundant writes if the target status is already set.</li>
+    </ol>
+
+    <h2>6. Use the Workflow Assistant</h2>
+    <ol>
+      <li>Open the <strong>Workflow Assistant</strong> tab in the Board View.</li>
+      <li>Describe your process in plain English (or paste a bulleted list of tasks) and click <strong>Generate suggestion</strong>.</li>
+      <li>Review the generated subitem checklist, recommended rollup rule, and recommended status sync rule. Click <strong>Load into Template form</strong>, <strong>Save as Template</strong>, <strong>Load into Rollup form</strong>, or <strong>Load into Sync form</strong> to apply any part in one click.</li>
+      <li>All workflow generation runs locally inside monday code with zero external data transfer. When enabled in monday Sidekick, the same actions can also be invoked through Sidekick Tools.</li>
+    </ol>
+
+    <h2>Need Help?</h2>
+    <p>Visit the <a href="./support.html">Support</a> page or email <a href="mailto:dayinportugal@gmail.com">dayinportugal@gmail.com</a>.</p>
+  </main>
+</body>
+</html>

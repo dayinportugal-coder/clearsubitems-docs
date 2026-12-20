@@ -6,20 +6,34 @@
   <title>Privacy Policy — ClearSubitems</title>
   <style>
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #323338; background: #ffffff; margin: 0; line-height: 1.6; }
-    main { max-width: 740px; margin: 40px auto; padding: 0 20px 60px; }
-    h1 { font-size: 26px; margin-bottom: 6px; }
-    h2 { font-size: 18px; margin-top: 28px; border-bottom: 1px solid #e6e9ef; padding-bottom: 6px; }
+    main { max-width: 780px; margin: 40px auto; padding: 0 20px 60px; }
+    h1 { font-size: 26px; margin-bottom: 6px; color: #0f172a; }
+    h2 { font-size: 18px; margin-top: 28px; border-bottom: 1px solid #e6e9ef; padding-bottom: 6px; color: #0f172a; }
     p, li { font-size: 15px; }
     .meta { color: #676879; font-size: 13px; margin-bottom: 24px; }
     a { color: #0073ea; }
-    nav { margin-bottom: 28px; font-size: 14px; }
-    nav a { margin-right: 16px; text-decoration: none; }
+    nav { margin-bottom: 28px; font-size: 14px; display: flex; flex-wrap: wrap; gap: 14px; padding-bottom: 12px; border-bottom: 1px solid #e6e9ef; }
+    nav a { text-decoration: none; font-weight: 500; }
     nav a:hover { text-decoration: underline; }
+    code { background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 13px; }
+    .plan-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 24px 0; }
+    @media (max-width: 700px) { .plan-grid { grid-template-columns: 1fr; } }
+    .plan-card { border: 1px solid #d0d4e4; border-radius: 8px; padding: 18px; background: #fafbfc; }
+    .plan-card.featured { border-color: #10b981; background: #ffffff; }
+    .plan-name { font-size: 17px; font-weight: 600; color: #0f172a; margin: 0 0 4px; }
+    .plan-price { font-size: 24px; font-weight: 700; color: #0f172a; margin: 0 0 12px; }
+    .plan-price span { font-size: 14px; font-weight: 400; color: #676879; }
+    .plan-card ul { padding-left: 18px; margin: 0; }
+    .plan-card li { font-size: 14px; margin-bottom: 6px; }
+    .note { background: #f6f7fb; border-left: 3px solid #10b981; padding: 12px 14px; border-radius: 4px; font-size: 14px; margin: 18px 0; }
 </style>
 </head>
 <body>
   <main>
     <nav>
+      <a href="./index.html">Overview</a>
+      <a href="./how-to-use.html">How to Use</a>
+      <a href="./pricing.html">Pricing</a>
       <a href="./privacy.html">Privacy Policy</a>
       <a href="./terms.html">Terms of Service</a>
       <a href="./support.html">Support</a>
@@ -38,7 +52,7 @@
     </ul>
 
     <h2>3. Data Hosting and Third Parties</h2>
-    <p>ClearSubitems does not send board content to third-party analytics, advertising, or AI providers. Compute and storage remain inside monday.com's monday code infrastructure.</p>
+    <p>ClearSubitems does not send board content or Workflow Assistant prompts to third-party analytics, advertising, or external AI providers. Compute and storage remain inside monday.com's monday code infrastructure.</p>
 
     <h2>4. Data Retention and Deletion</h2>
     <p>Templates and rule configurations remain in monday.com App Storage while the app is installed. You can delete any template or rule from the Board View at any time. To request confirmation of full data deletion after uninstalling the app, email <a href="mailto:dayinportugal@gmail.com">dayinportugal@gmail.com</a> with your monday.com account ID.</p>

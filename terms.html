@@ -6,20 +6,34 @@
   <title>Terms of Service — ClearSubitems</title>
   <style>
     body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #323338; background: #ffffff; margin: 0; line-height: 1.6; }
-    main { max-width: 740px; margin: 40px auto; padding: 0 20px 60px; }
-    h1 { font-size: 26px; margin-bottom: 6px; }
-    h2 { font-size: 18px; margin-top: 28px; border-bottom: 1px solid #e6e9ef; padding-bottom: 6px; }
+    main { max-width: 780px; margin: 40px auto; padding: 0 20px 60px; }
+    h1 { font-size: 26px; margin-bottom: 6px; color: #0f172a; }
+    h2 { font-size: 18px; margin-top: 28px; border-bottom: 1px solid #e6e9ef; padding-bottom: 6px; color: #0f172a; }
     p, li { font-size: 15px; }
     .meta { color: #676879; font-size: 13px; margin-bottom: 24px; }
     a { color: #0073ea; }
-    nav { margin-bottom: 28px; font-size: 14px; }
-    nav a { margin-right: 16px; text-decoration: none; }
+    nav { margin-bottom: 28px; font-size: 14px; display: flex; flex-wrap: wrap; gap: 14px; padding-bottom: 12px; border-bottom: 1px solid #e6e9ef; }
+    nav a { text-decoration: none; font-weight: 500; }
     nav a:hover { text-decoration: underline; }
+    code { background: #f3f4f6; padding: 2px 6px; border-radius: 4px; font-size: 13px; }
+    .plan-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 24px 0; }
+    @media (max-width: 700px) { .plan-grid { grid-template-columns: 1fr; } }
+    .plan-card { border: 1px solid #d0d4e4; border-radius: 8px; padding: 18px; background: #fafbfc; }
+    .plan-card.featured { border-color: #10b981; background: #ffffff; }
+    .plan-name { font-size: 17px; font-weight: 600; color: #0f172a; margin: 0 0 4px; }
+    .plan-price { font-size: 24px; font-weight: 700; color: #0f172a; margin: 0 0 12px; }
+    .plan-price span { font-size: 14px; font-weight: 400; color: #676879; }
+    .plan-card ul { padding-left: 18px; margin: 0; }
+    .plan-card li { font-size: 14px; margin-bottom: 6px; }
+    .note { background: #f6f7fb; border-left: 3px solid #10b981; padding: 12px 14px; border-radius: 4px; font-size: 14px; margin: 18px 0; }
 </style>
 </head>
 <body>
   <main>
     <nav>
+      <a href="./index.html">Overview</a>
+      <a href="./how-to-use.html">How to Use</a>
+      <a href="./pricing.html">Pricing</a>
       <a href="./privacy.html">Privacy Policy</a>
       <a href="./terms.html">Terms of Service</a>
       <a href="./support.html">Support</a>
@@ -31,7 +45,7 @@
     <p>By installing or using ClearSubitems in your monday.com account, you agree to these Terms of Service on behalf of yourself or the organization you represent.</p>
 
     <h2>2. Service Description</h2>
-    <p>ClearSubitems provides subitem templates, subitem-to-parent column rollups, and parent-subitem status synchronization for monday.com boards. All billing, trials, upgrades, cancellations, and invoicing are handled directly by monday.com through the monday.com App Marketplace.</p>
+    <p>ClearSubitems provides subitem templates, subitem-to-parent column rollups, parent-subitem status synchronization, and a built-in Workflow Assistant for monday.com boards. All billing, trials, upgrades, cancellations, and invoicing are handled directly by monday.com through the monday.com App Marketplace.</p>
 
     <h2>3. Subscriptions and Trials</h2>
     <p>New installations include a 14-day free trial. Paid plans (Starter, Pro, Scale) renew according to the billing cycle selected in monday.com. You can change or cancel your plan at any time from your monday.com Administration settings.</p>
@@ -42,7 +56,10 @@
     <h2>5. Availability and Liability</h2>
     <p>ClearSubitems is provided on an "as is" and "as available" basis and depends on the availability of the monday.com platform and APIs. To the maximum extent permitted by law, Pedro Carvalho is not liable for indirect, incidental, or consequential damages, and total aggregate liability is limited to the fees paid for the app in the twelve months preceding a claim.</p>
 
-    <h2>6. Contact</h2>
+    <h2>6. Future Communications</h2>
+    <p>We do not send unsolicited marketing, newsletter, or promotional emails to ClearSubitems users. We will only contact you by email to respond to support inquiries you initiate, to send essential security or service-disruption notices, or to inform account administrators of material updates to the app or these Terms of Service.</p>
+
+    <h2>7. Contact</h2>
     <p>Questions about these terms can be sent to <a href="mailto:dayinportugal@gmail.com">dayinportugal@gmail.com</a>.</p>
   </main>
 </body>
