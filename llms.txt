@@ -1,0 +1,37 @@
+# ClearSubitems for monday.com
+
+> monday.com app that rolls up subitem progress, numbers, and dates into real parent board columns (usable in automations and dashboards) and auto-creates reusable subitem templates.
+
+## Overview
+- **Publisher:** Pedro Carvalho (Day in Portugal)
+- **Platform:** monday.com
+- **Website:** https://dayinportugal-coder.github.io/clearsubitems-docs/
+- **Product Suite Hub:** https://dayinportugal-coder.github.io/
+- **Support & Contact:** dayinportugal@gmail.com
+- **Last Updated:** 2026-12-23
+
+## Key Capabilities
+- Roll up subitem completion %, counts, sums, and dates into real writable monday.com parent columns.
+- Works natively with monday.com automations, filters, and cross-board dashboards (unlike mirror/formula columns).
+- One-click and automated reusable subitem checklist templates for onboarding and project delivery.
+- Fast setup directly from any monday.com board view or item view.
+
+## Pages & Documentation
+- [ClearSubitems — Product Walkthrough Demo](https://dayinportugal-coder.github.io/clearsubitems-docs/demo.html): monday.com app that rolls up subitem progress, numbers, and dates into real parent board columns (usable in automations and dashboards) and auto-creates reusable subitem templates.
+- [monday.com Subitem Guides — ClearSubitems](https://dayinportugal-coder.github.io/clearsubitems-docs/guides/): Practical guides for monday.com subitem rollups to real columns, reusable subitem templates, and bidirectional parent-subitem status sync.
+- [monday.com Subitem Progress Tracking & Status Sync — ClearSubitems](https://dayinportugal-coder.github.io/clearsubitems-docs/guides/monday-subitem-progress-tracking.html): Keep parent items and subitems automatically in sync on monday.com. Track % Done in a real parent column and automate bidirectional parent-subitem status updates.
+- [monday.com Subitem Rollup to Real Parent Columns (Not Mirror Columns) — ClearSubitems](https://dayinportugal-coder.github.io/clearsubitems-docs/guides/monday-subitem-rollup.html): Stop fighting monday.com subitem mirror column limitations. Learn how to roll up SUM, AVG, MIN, MAX, COUNT, and % Done from subitems directly into real parent Numbers or Text columns.
+- [monday.com Subitem Templates: Auto-Create Repeatable Checklists — ClearSubitems](https://dayinportugal-coder.github.io/clearsubitems-docs/guides/monday-subitem-templates.html): Stop manually recreating subitems for every new client, project, or sprint. Build reusable monday.com subitem templates with JSON column defaults and trigger them automatically.
+- [How to Use — ClearSubitems](https://dayinportugal-coder.github.io/clearsubitems-docs/how-to-use.html): monday.com app that rolls up subitem progress, numbers, and dates into real parent board columns (usable in automations and dashboards) and auto-creates reusable subitem templates.
+- [ClearSubitems — monday.com Subitem Rollups & Sync](https://dayinportugal-coder.github.io/clearsubitems-docs/): Write monday.com subitem rollups into real parent columns, sync parent-subitem statuses, and apply reusable subitem templates.
+- [monday.com Subitem Progress Tracking & Status Sync](https://dayinportugal-coder.github.io/clearsubitems-docs/monday-subitem-progress-tracking.html): Track parent item progress from subitems in monday.com with real % Done columns and automatic all_match, any_match, and cascade status sync.
+- [monday.com Subitem Rollup Without Formulas or Mirrors](https://dayinportugal-coder.github.io/clearsubitems-docs/monday-subitem-rollup-without-formulas.html): Fix monday.com subitem summary and formula column limits. Write SUM, AVG, COUNT, and % Done into real parent Numbers columns for automations.
+- [Pricing — ClearSubitems](https://dayinportugal-coder.github.io/clearsubitems-docs/pricing.html): monday.com app that rolls up subitem progress, numbers, and dates into real parent board columns (usable in automations and dashboards) and auto-creates reusable subitem templates.
+- [Privacy Policy — ClearSubitems](https://dayinportugal-coder.github.io/clearsubitems-docs/privacy.html): monday.com app that rolls up subitem progress, numbers, and dates into real parent board columns (usable in automations and dashboards) and auto-creates reusable subitem templates.
+- [Support — ClearSubitems](https://dayinportugal-coder.github.io/clearsubitems-docs/support.html): monday.com app that rolls up subitem progress, numbers, and dates into real parent board columns (usable in automations and dashboards) and auto-creates reusable subitem templates.
+- [Terms of Service — ClearSubitems](https://dayinportugal-coder.github.io/clearsubitems-docs/terms.html): monday.com app that rolls up subitem progress, numbers, and dates into real parent board columns (usable in automations and dashboards) and auto-creates reusable subitem templates.
+
+## Frequently Asked Questions
+- **Why use ClearSubitems instead of monday.com formula or mirror columns?** Native monday.com formula and mirror columns cannot reliably trigger standard automations or aggregate cleanly across all dashboards. ClearSubitems writes roll-up values into real parent columns.
+- **Can ClearSubitems automatically create subitems from a template?** Yes. Define reusable subitem templates and apply them automatically when new parent items are created or move to a stage.
+- **Is there a video walkthrough of ClearSubitems?** Yes. You can watch the hosted walkthrough directly on the Demo page at clearsubitems-docs/demo.html.
