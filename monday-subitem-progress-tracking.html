@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>monday.com Subitem Progress Tracking &amp; Status Sync</title>
+  <meta name="description" content="Track parent item progress from subitems in monday.com with real % Done columns and automatic all_match, any_match, and cascade status sync." />
+  <link rel="canonical" href="https://dayinportugal-coder.github.io/clearsubitems-docs/monday-subitem-progress-tracking.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="monday.com Subitem Progress Tracking &amp; Status Sync" />
+  <meta property="og:description" content="Keep parent items and subitems aligned in monday.com with real % Done rollups and bidirectional status sync." />
+  <meta property="og:url" content="https://dayinportugal-coder.github.io/clearsubitems-docs/monday-subitem-progress-tracking.html" />
+  <link rel="stylesheet" href="./guides.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"monday.com Subitem Progress Tracking Across Boards","description":"How to track parent item completion from subitems in monday.com using % Done rollups and bidirectional status sync without manual updates.","datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Person","name":"Pedro Carvalho"},"publisher":{"@type":"Organization","name":"Day in Portugal"},"mainEntityOfPage":"https://dayinportugal-coder.github.io/clearsubitems-docs/monday-subitem-progress-tracking.html"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do you automatically mark a parent item Done when all subitems are Done in monday.com?","acceptedAnswer":{"@type":"Answer","text":"Use an all_match status sync rule in ClearSubitems: when every subitem under a parent reaches Done, the app updates the parent item's Status column to Done and skips redundant writes if it is already Done."}},{"@type":"Question","name":"How can a PM spot a blocked subitem without expanding every parent row?","acceptedAnswer":{"@type":"Answer","text":"Configure an any_match status sync rule so that the moment any single subitem changes to Stuck or Blocked, the parent item's Status column flips immediately and surfaces on your main board view and executive dashboards."}},{"@type":"Question","name":"Can changing a parent status update all of its subitems at once?","acceptedAnswer":{"@type":"Answer","text":"Yes. The cascade_to_subitems mode copies a parent status change (such as Cancelled, On Hold, or Archived) down to every subitem under that parent."}},{"@type":"Question","name":"How do I show a numeric % Done column for subitems that works in dashboards?","acceptedAnswer":{"@type":"Answer","text":"Add a standard Numbers column on the parent board and configure a PERCENT_DONE rollup in ClearSubitems. Unlike a visual Progress Tracking column, a real Numbers column can be averaged across boards and used in automation thresholds."}}]}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="./index.html">
+      <span class="brand-mark">CS</span>
+      <span>ClearSubitems</span>
+      <span class="brand-sub">for monday.com</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="./index.html">Overview</a>
+      <a href="./how-to-use.html">How to Use</a>
+      <a href="./guides/index.html" aria-current="page">Guides</a>
+      <a href="./demo.html">Demo</a>
+      <a href="./pricing.html">Pricing</a>
+      <a href="./support.html">Support</a>
+    </nav>
+  </div>
+</header>
+<main class="container">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="https://dayinportugal-coder.github.io/">B2B App Hub</a> / <a href="./index.html">ClearSubitems</a> / Subitem Progress Tracking
+  </nav>
+  <span class="eyebrow">Troubleshooting &amp; Setup &middot; monday.com</span>
+  <h1>Tracking Parent Item Progress from Subitems in monday.com</h1>
+  <p class="lead">When a team runs deliverables, client onboarding, or sprints inside monday.com subitems, parent rows go stale fast. Six subitems sit at Done while the parent still says Working on it — or one subitem is Stuck and nobody notices until the deadline passes.</p>
+  <p class="meta">Updated December 23, 2026 &middot; By Pedro Carvalho &middot; 5 min read</p>
+
+  <h2>Why parent and subitem statuses drift out of sync</h2>
+  <p>Out of the box, monday.com treats parent items and subitems as two separate boards linked by a hidden relation. That creates three recurring headaches for project managers:</p>
+  <ul>
+    <li><strong>Hidden blockers:</strong> If 1 of 8 subitems turns <code>Stuck</code>, the collapsed parent row still looks healthy unless someone clicks into every single item.</li>
+    <li><strong>Unreliable progress bars:</strong> The native Progress Tracking column shows a colored bar, but it does not store a real percentage you can sort, filter, or average cleanly across a multi-board portfolio dashboard.</li>
+    <li><strong>Manual cleanup on cancellations:</strong> When a client pauses or cancels a parent deliverable, its 12 open subitems remain assigned to team members in <em>My Work</em> until someone updates them one by one.</li>
+  </ul>
+
+  <h2>Three sync patterns that keep boards accurate</h2>
+  <p>With <a href="./index.html">ClearSubitems</a>, you combine a real <code>PERCENT_DONE</code> rollup with three deterministic status sync modes:</p>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Sync Mode</th>
+          <th>Trigger Direction</th>
+          <th>Practical Use Case</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>all_match</code></td>
+          <td>Subitems &rarr; Parent</td>
+          <td>When every subitem reaches <code>Done</code>, automatically flip the parent item to <code>Done</code>.</td>
+        </tr>
+        <tr>
+          <td><code>any_match</code></td>
+          <td>Subitems &rarr; Parent</td>
+          <td>The moment any subitem hits <code>Stuck</code>, flag the parent item as <code>Stuck</code> so it surfaces immediately.</td>
+        </tr>
+        <tr>
+          <td><code>cascade_to_subitems</code></td>
+          <td>Parent &rarr; Subitems</td>
+          <td>When a PM marks a parent <code>On Hold</code> or <code>Cancelled</code>, push that status down to all child subitems.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Step-by-step: Build a self-updating progress board</h2>
+  <ol>
+    <li><strong>Standardize your subitem checklist first:</strong> In ClearSubitems, open <strong>Subitem Templates</strong> and save your standard onboarding or delivery checklist (including optional JSON column defaults such as <code>{"status":"Working on it"}</code>). Attach the template recipe so every new parent starts with consistent subitems.</li>
+    <li><strong>Add a real <code>% Done</code> Numbers column:</strong> Create a standard Numbers column on the parent board (for example, <code>Progress %</code>) and configure a <code>PERCENT_DONE</code> rollup rule in the <strong>Rollup to Real Columns</strong> tab. (See our <a href="./monday-subitem-rollup-without-formulas.html">subitem rollup without formulas guide</a> for full details.)</li>
+    <li><strong>Enable <code>all_match</code> and <code>any_match</code> sync:</strong> In the <strong>Status Sync</strong> tab, set <code>any_match</code> for <code>Stuck</code> and <code>all_match</code> for <code>Done</code>, then wire the ClearSubitems status sync recipe in the board's <strong>Integrate</strong> center.</li>
+    <li><strong>Add <code>cascade_to_subitems</code> for cancellations:</strong> Configure a cascade rule so pausing or cancelling a parent clears stale subitems from everyone's <em>My Work</em> queue in seconds.</li>
+  </ol>
+
+  <h2>Troubleshooting status sync loops &amp; edge cases</h2>
+  <ul>
+    <li><strong>Will bidirectional sync cause an infinite loop?</strong> ClearSubitems checks the current status before writing and skips redundant writes when the target status is already set. Still, avoid mapping the exact same label in both directions on a circular trigger (for example, don't cascade <code>Done</code> down while also triggering unrelated parent resets).</li>
+    <li><strong>Label text mismatch:</strong> Status matching relies on exact status label names. Verify that <code>Done</code> or <code>Stuck</code> exists with identical spelling and capitalization on both the parent and subitem Status columns.</li>
+    <li><strong>Multi-board reporting:</strong> Because <code>PERCENT_DONE</code> writes to a real parent Numbers column, you can drop a standard Numbers or Chart widget on a portfolio dashboard spanning 10+ boards and see accurate completion averages without opening a single subitem.</li>
+  </ul>
+
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq-item">
+    <h3>How do you automatically mark a parent item Done when all subitems are Done?</h3>
+    <p>Configure an <code>all_match</code> rule in ClearSubitems and bind it in the board's Integrate center. As soon as the final subitem changes to <code>Done</code>, the parent status updates automatically.</p>
+  </div>
+  <div class="faq-item">
+    <h3>Can I surface a Stuck subitem on the parent row immediately?</h3>
+    <p>Yes. Use the <code>any_match</code> mode mapped to <code>Stuck</code> so a single blocked subitem flags the parent row right away.</p>
+  </div>
+  <div class="faq-item">
+    <h3>What happens if a parent item is cancelled while subitems are still open?</h3>
+    <p>With <code>cascade_to_subitems</code> enabled, changing the parent item to <code>Cancelled</code> or <code>On Hold</code> propagates that status down to every subitem automatically.</p>
+  </div>
+  <div class="faq-item">
+    <h3>How do I track numeric % Done across multiple monday.com boards?</h3>
+    <p>Write the <code>PERCENT_DONE</code> rollup into a standard Numbers column on each parent board. Native monday.com dashboard widgets can then average or chart that column across all boards.</p>
+  </div>
+
+  <div class="cta-box">
+    <h2>Stop chasing subitem status updates manually</h2>
+    <p>Try ClearSubitems free for 14 days on your monday.com workspace, or check out the quick walkthrough video.</p>
+    <div class="cta-actions">
+      <a class="btn btn-primary" href="https://auth.monday.com/oauth2/authorize?client_id=19cf9ce48cc50324c1c4ade8d65b4d6a&response_type=install">Install on monday.com (14-day free trial)</a>
+      <a class="btn btn-secondary" href="./demo.html">Watch demo</a>
+      <a class="btn btn-secondary" href="./how-to-use.html">Setup docs</a>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-links">
+      <a href="./index.html">Overview</a>
+      <a href="./how-to-use.html">How to Use</a>
+      <a href="./guides/index.html">Guides</a>
+      <a href="./demo.html">Demo</a>
+      <a href="./pricing.html">Pricing</a>
+      <a href="./privacy.html">Privacy</a>
+      <a href="./terms.html">Terms</a>
+      <a href="./support.html">Support</a>
+      <a href="https://dayinportugal-coder.github.io/">All B2B Apps</a>
+    </div>
+    <div>More B2B apps by Pedro Carvalho:
+      <a href="https://dayinportugal-coder.github.io/">App Hub</a> &middot;
+      <a href="https://dayinportugal-coder.github.io/clearsignoff-docs/">ClearSignOff (monday.com)</a> &middot;
+      <a href="https://dayinportugal-coder.github.io/matchledger-sheets/">MatchLedger (Google Sheets)</a>
+    </div>
+    <div>Vendor: Pedro Carvalho &middot; <a href="mailto:dayinportugal@gmail.com">dayinportugal@gmail.com</a></div>
+  </div>
+</footer>
+</body>
+</html>
