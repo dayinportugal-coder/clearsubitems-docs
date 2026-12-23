@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Roll Up Subitem Budgets & Hours in monday.com</title>
+  <meta name="description" content="Roll up subitem estimated hours, actual hours, and € budgets into real monday.com parent columns without formula or mirror column limits." />
+  <link rel="canonical" href="https://dayinportugal-coder.github.io/clearsubitems-docs/monday-subitem-budget-hours-rollup.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Pedro Carvalho" />
+  <meta name="theme-color" content="#5034ff" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="ClearSubitems for monday.com" />
+  <meta property="og:title" content="Roll Up Subitem Budgets & Hours in monday.com" />
+  <meta property="og:description" content="Roll up subitem estimated hours, actual hours, and € budgets into real monday.com parent columns without formula or mirror column limits." />
+  <meta property="og:url" content="https://dayinportugal-coder.github.io/clearsubitems-docs/monday-subitem-budget-hours-rollup.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:creator" content="@_peterk" />
+  <meta name="twitter:title" content="Roll Up Subitem Budgets & Hours in monday.com" />
+  <meta name="twitter:description" content="Roll up subitem estimated hours, actual hours, and € budgets into real monday.com parent columns without formula or mirror column limits." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%235034ff%27/%3E%3Ctext%20x%3D%2732%27%20y%3D%2742%27%20font-family%3D%27system-ui%2Csans-serif%27%20font-size%3D%2726%27%20font-weight%3D%27700%27%20fill%3D%27%23ffffff%27%20text-anchor%3D%27middle%27%3ECS%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./guides.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"How to Roll Up Subitem Budgets and Hours in monday.com","description":"Roll up subitem estimated hours, actual hours, and € budgets into real monday.com parent columns without formula or mirror column limits.","datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Person","name":"Pedro Carvalho"},"publisher":{"@type":"Organization","name":"Day in Portugal"},"mainEntityOfPage":"https://dayinportugal-coder.github.io/clearsubitems-docs/monday-subitem-budget-hours-rollup.html"},{"@type":"HowTo","name":"Roll up subitem hours and euro budgets into real monday.com parent columns","description":"Configure writable parent Numbers columns and ClearSubitems SUM rollups so budget alerts and executive dashboards work reliably.","step":[{"@type":"HowToStep","position":1,"name":"Create standard subitem numeric columns","text":"Add Numbers columns on your subitems for Est. Hours, Actual Hours, and Actual Cost (€)."},{"@type":"HowToStep","position":2,"name":"Add real Numbers columns on the parent board","text":"Create writable parent Numbers columns for Total Est. Hours, Total Actual Hours, and Total Spend (€) instead of using Show Summary on Parent Item."},{"@type":"HowToStep","position":3,"name":"Map SUM rollup rules in ClearSubitems","text":"Open the ClearSubitems Board View and map each subitem Numbers column to its matching parent Numbers column using the SUM aggregation."},{"@type":"HowToStep","position":4,"name":"Connect native monday.com budget alerts and dashboards","text":"Use standard monday.com automations on the real parent Total Spend (€) column to alert project managers when actual spend exceeds the project budget."}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Why can't I trigger a budget overrun alert from a monday.com subitem summary column?","acceptedAnswer":{"@type":"Answer","text":"When you enable Show Summary on Parent Item, monday.com creates a read-only Mirror column. Native monday.com automations cannot watch Mirror or Formula columns for numeric threshold triggers like Total Spend greater than Budget."}},{"@type":"Question","name":"Can ClearSubitems roll up both hours and euro amounts on the same board?","acceptedAnswer":{"@type":"Answer","text":"Yes. You can configure multiple independent rollup rules on the same board—for example, SUM for Estimated Hours, SUM for Actual Hours, SUM for Actual Spend (€), and PERCENT_DONE for delivery progress."}},{"@type":"Question","name":"Do rolled-up numbers work in multi-board monday.com dashboards?","acceptedAnswer":{"@type":"Answer","text":"Yes. Because ClearSubitems writes values directly into standard parent Numbers columns, Numbers widgets, Chart widgets, Pivot boards, and CSV exports read them like any native column."}},{"@type":"Question","name":"What happens when a subitem is deleted or its hours cell is cleared?","acceptedAnswer":{"@type":"Answer","text":"ClearSubitems recalculates the parent column automatically from the remaining subitems, treating blank cells as zero for SUM so stale totals are never left behind."}},{"@type":"Question","name":"How much does ClearSubitems cost?","acceptedAnswer":{"@type":"Answer","text":"ClearSubitems includes a 14-day free trial with all rollup aggregations, status sync, and subitem templates, billed directly through your monday.com workspace. See the Pricing page for current plan tiers."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pedro Carvalho Apps","item":"https://dayinportugal-coder.github.io/"},{"@type":"ListItem","position":2,"name":"ClearSubitems","item":"https://dayinportugal-coder.github.io/clearsubitems-docs/"},{"@type":"ListItem","position":3,"name":"Roll Up Subitem Budgets & Hours","item":"https://dayinportugal-coder.github.io/clearsubitems-docs/monday-subitem-budget-hours-rollup.html"}]}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="./index.html">
+      <span class="brand-mark">CS</span>
+      <span>ClearSubitems</span>
+      <span class="brand-sub">for monday.com</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="./index.html">Overview</a>
+      <a href="./how-to-use.html">How to Use</a>
+      <a href="./guides/index.html" aria-current="page">Guides</a>
+      <a href="./demo.html">Demo</a>
+      <a href="./pricing.html">Pricing</a>
+      <a href="./support.html">Support</a>
+    </nav>
+  </div>
+</header>
+<main class="container">
+  <div class="breadcrumb"><a href="https://dayinportugal-coder.github.io/">App Hub</a> / <a href="./index.html">ClearSubitems</a> / Subitem Budgets &amp; Hours Rollup</div>
+  <span class="eyebrow">monday.com Budget &amp; Time Tracking Guide</span>
+  <h1>How to Roll Up Subitem Budgets &amp; Hours in monday.com</h1>
+  <p class="lead">To track subitem hours and euro budgets reliably on parent items in monday.com, write your SUM totals into real parent Numbers columns instead of relying on native "Show Summary on Parent Item" mirror columns or browser-side Formula columns. Real parent columns work in multi-board dashboards, budget-overrun automations, and CSV exports without silent gaps.</p>
+
+  <h2>Why native subitem summaries break budget tracking</h2>
+  <p>Agencies, consultancies, and delivery teams usually keep the client project on the parent item and break deliverables into subitems. When you click <em>Show Summary on Parent Item</em> on a subitem Hours or Cost column, monday.com inserts a Mirror column. That works for a quick visual glance, then fails as soon as you need operational control:</p>
+  <ul>
+    <li><strong>No overrun automations:</strong> Native monday.com recipes cannot trigger when a Mirror or Formula column crosses a budget threshold (for example, alerting a PM when actual spend passes €15,000).</li>
+    <li><strong>Broken executive rollups:</strong> Multi-board dashboard Chart and Numbers widgets frequently cannot aggregate subitem Formula columns cleanly across 10+ active client boards.</li>
+    <li><strong>Incomplete API and CSV exports:</strong> Finance teams exporting board data for monthly invoicing get empty or flattened summary fields instead of clean numeric totals.</li>
+  </ul>
+  <p>For a deeper breakdown of mirror and formula mechanics, see our <a href="./monday-subitem-rollup-without-formulas.html">Subitem Rollup Without Formulas guide</a>.</p>
+
+  <h2>Copy-paste board column blueprint (€18,500 project example)</h2>
+  <p>Here is a clean, production-tested schema for a fixed-fee agency project budgeted at <strong>€18,500</strong> (123 estimated hours across four deliverables):</p>
+
+  <h3>Parent item columns (Client Projects board)</h3>
+  <table>
+    <thead>
+      <tr><th>Column Name</th><th>Column Type</th><th>How It Is Populated</th><th>Example Value</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Contract Budget (€)</strong></td><td>Numbers (unit: €)</td><td>Entered at project kickoff</td><td>€18,500</td></tr>
+      <tr><td><strong>Total Est. Hours</strong></td><td>Numbers (unit: h)</td><td>ClearSubitems <code>SUM</code> rollup</td><td>123 h</td></tr>
+      <tr><td><strong>Total Actual Hours</strong></td><td>Numbers (unit: h)</td><td>ClearSubitems <code>SUM</code> rollup</td><td>129 h</td></tr>
+      <tr><td><strong>Total Actual Spend (€)</strong></td><td>Numbers (unit: €)</td><td>ClearSubitems <code>SUM</code> rollup</td><td>€19,350</td></tr>
+      <tr><td><strong>Delivery % Done</strong></td><td>Numbers (unit: %)</td><td>ClearSubitems <code>PERCENT_DONE</code></td><td>75%</td></tr>
+      <tr><td><strong>Budget Status</strong></td><td>Status</td><td>Native automation on Total Actual Spend (€)</td><td>Over Budget</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Subitem rows under "Website Rebuild — Acme EU"</h3>
+  <table>
+    <thead>
+      <tr><th>Subitem Deliverable</th><th>Status</th><th>Est. Hours</th><th>Actual Hours</th><th>Actual Cost (€)</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Discovery &amp; Architecture</td><td>Done</td><td>12</td><td>14</td><td>€2,100</td></tr>
+      <tr><td>UX &amp; Visual Design</td><td>Done</td><td>30</td><td>32</td><td>€4,800</td></tr>
+      <tr><td>Frontend &amp; CMS Build</td><td>Done</td><td>65</td><td>71</td><td>€10,650</td></tr>
+      <tr><td>QA, Performance &amp; Launch</td><td>Working on it</td><td>16</td><td>12</td><td>€1,800</td></tr>
+      <tr><td><strong>Rolled-up Parent Total</strong></td><td><strong>75% Done</strong></td><td><strong>123 h</strong></td><td><strong>129 h</strong></td><td><strong>€19,350</strong></td></tr>
+    </tbody>
+  </table>
+
+  <h2>Step-by-step setup with ClearSubitems</h2>
+  <ol>
+    <li><strong>Add writable Numbers columns on both levels.</strong> Create <em>Est. Hours</em>, <em>Actual Hours</em>, and <em>Actual Cost (€)</em> on the subitems, and matching <em>Total Est. Hours</em>, <em>Total Actual Hours</em>, and <em>Total Actual Spend (€)</em> Numbers columns on the parent board.</li>
+    <li><strong>Open ClearSubitems in Board View.</strong> Add the ClearSubitems view to your projects board (or use the built-in Workflow Assistant to verify your column IDs).</li>
+    <li><strong>Create three SUM rollup rules.</strong> Map each subitem Numbers column to its corresponding parent Numbers column using <code>SUM</code>. Optionally add a fourth rule using <code>PERCENT_DONE</code> targeting <em>Delivery % Done</em>.</li>
+    <li><strong>Attach native budget alerts.</strong> Because <em>Total Actual Spend (€)</em> is a real parent Numbers column, create a standard monday.com automation: <em>When Total Actual Spend (€) is greater than 18500, change Budget Status to Over Budget and notify Project Manager</em>.</li>
+    <li><strong>Connect your executive dashboard.</strong> Point your portfolio Numbers and Chart widgets at <em>Contract Budget (€)</em> vs <em>Total Actual Spend (€)</em> across all active client boards.</li>
+  </ol>
+
+  <div class="callout">
+    <strong>Tip for repeatable agency scopes:</strong> Pair these rollups with <a href="./guides/monday-subitem-templates.html">reusable subitem templates</a> so every new project automatically spawns Discovery, Design, Build, and QA subitems with default estimated hours pre-filled.
+  </div>
+
+  <h2>Edge cases and troubleshooting</h2>
+  <ul>
+    <li><strong>Blank cells vs zero:</strong> Leaving Actual Hours empty on an unstarted subitem does not break the SUM rollup—ClearSubitems treats blank numeric cells as 0 and updates the parent immediately when hours are logged.</li>
+    <li><strong>Deleted or archived subitems:</strong> If a deliverable is cut from scope and deleted, ClearSubitems recalculates the parent total from the remaining subitems so your spend column never carries ghost hours.</li>
+    <li><strong>Blended rates vs role-specific rates:</strong> If senior and junior roles bill at different hourly rates (€110/h vs €165/h), store the line-item cost in the subitem's <em>Actual Cost (€)</em> column and roll up that euro amount directly rather than multiplying total parent hours by a single blended rate.</li>
+    <li><strong>Need client-level rollups across multiple projects?</strong> Read our comparison of <a href="./monday-subitems-vs-connected-boards.html">monday.com Subitems vs Connected Boards</a> to see when to combine both.</li>
+  </ul>
+
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq-item">
+    <h3>Why can't I trigger a budget overrun alert from a monday.com subitem summary column?</h3>
+    <p>Enabling "Show Summary on Parent Item" creates a read-only Mirror column. Native monday.com automations cannot watch Mirror or Formula columns for numeric threshold triggers like Total Spend greater than Budget.</p>
+  </div>
+  <div class="faq-item">
+    <h3>Can ClearSubitems roll up both hours and euro amounts on the same board?</h3>
+    <p>Yes. You can run multiple rollup rules on one board simultaneously—such as SUM for Estimated Hours, SUM for Actual Hours, SUM for Actual Spend (€), and PERCENT_DONE for progress.</p>
+  </div>
+  <div class="faq-item">
+    <h3>Do rolled-up numbers work in multi-board monday.com dashboards?</h3>
+    <p>Yes. Because values are written into standard parent Numbers columns, Numbers widgets, Chart widgets, Pivot boards, and CSV exports read them with zero workarounds.</p>
+  </div>
+  <div class="faq-item">
+    <h3>What happens when a subitem is deleted or its hours cell is cleared?</h3>
+    <p>ClearSubitems recalculates the parent column from the remaining subitems automatically, treating empty cells as zero for SUM so stale totals are never left behind.</p>
+  </div>
+  <div class="faq-item">
+    <h3>How much does ClearSubitems cost?</h3>
+    <p>ClearSubitems includes a 14-day free trial with all rollup aggregations, bidirectional status sync, and reusable templates, billed through monday.com. Check the <a href="./pricing.html">Pricing page</a> for current tiers.</p>
+  </div>
+
+  <div class="cta-box">
+    <h2>Turn subitem hours and budgets into real parent columns</h2>
+    <p>Install ClearSubitems on monday.com in under two minutes or watch the walkthrough on a live board.</p>
+    <div class="cta-actions">
+      <a class="btn btn-primary" href="https://auth.monday.com/oauth2/authorize?client_id=19cf9ce48cc50324c1c4ade8d65b4d6a&response_type=install">Install on monday.com (14-day free trial)</a>
+      <a class="btn btn-secondary" href="./demo.html">Watch demo</a>
+      <a class="btn btn-secondary" href="./monday-subitem-progress-tracking.html">Status sync guide</a>
+      <a class="btn btn-secondary" href="./index.html">App overview</a>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-links">
+      <a href="./index.html">Overview</a>
+      <a href="./how-to-use.html">How to Use</a>
+      <a href="./guides/index.html">Guides</a>
+      <a href="./demo.html">Demo</a>
+      <a href="./pricing.html">Pricing</a>
+      <a href="./privacy.html">Privacy</a>
+      <a href="./terms.html">Terms</a>
+      <a href="./support.html">Support</a>
+      <a href="https://dayinportugal-coder.github.io/">All B2B Apps</a>
+    </div>
+    <div>More B2B apps by Pedro Carvalho:
+      <a href="https://dayinportugal-coder.github.io/">App Hub</a> &middot;
+      <a href="https://dayinportugal-coder.github.io/clearsignoff-docs/">ClearSignOff (monday.com)</a> &middot;
+      <a href="https://dayinportugal-coder.github.io/matchledger-sheets/">MatchLedger (Google Sheets)</a>
+    </div>
+    <div>Vendor: Pedro Carvalho &middot; <a href="mailto:dayinportugal@gmail.com">dayinportugal@gmail.com</a></div>
+  </div>
+</footer>
+</body>
+</html>

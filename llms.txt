@@ -30,6 +30,8 @@
 - [Privacy Policy — ClearSubitems](https://dayinportugal-coder.github.io/clearsubitems-docs/privacy.html): monday.com app that rolls up subitem progress, numbers, and dates into real parent board columns (usable in automations and dashboards) and auto-creates reusable subitem templates.
 - [Support — ClearSubitems](https://dayinportugal-coder.github.io/clearsubitems-docs/support.html): monday.com app that rolls up subitem progress, numbers, and dates into real parent board columns (usable in automations and dashboards) and auto-creates reusable subitem templates.
 - [Terms of Service — ClearSubitems](https://dayinportugal-coder.github.io/clearsubitems-docs/terms.html): monday.com app that rolls up subitem progress, numbers, and dates into real parent board columns (usable in automations and dashboards) and auto-creates reusable subitem templates.
+- [Roll Up Subitem Budgets & Hours in monday.com](https://dayinportugal-coder.github.io/clearsubitems-docs/monday-subitem-budget-hours-rollup.html): Roll up subitem estimated hours, actual hours, and € budgets into real monday.com parent columns without formula or mirror column limits.
+- [monday.com Subitems vs Connected Boards Guide](https://dayinportugal-coder.github.io/clearsubitems-docs/monday-subitems-vs-connected-boards.html): Compare monday.com subitems vs connected boards for reporting, automations, permissions, and € budget rollups — and know when to use each.
 
 ## Frequently Asked Questions
 - **Why use ClearSubitems instead of monday.com formula or mirror columns?** Native monday.com formula and mirror columns cannot reliably trigger standard automations or aggregate cleanly across all dashboards. ClearSubitems writes roll-up values into real parent columns.

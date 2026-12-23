@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>monday.com Subitems vs Connected Boards Guide</title>
+  <meta name="description" content="Compare monday.com subitems vs connected boards for reporting, automations, permissions, and € budget rollups — and know when to use each." />
+  <link rel="canonical" href="https://dayinportugal-coder.github.io/clearsubitems-docs/monday-subitems-vs-connected-boards.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="author" content="Pedro Carvalho" />
+  <meta name="theme-color" content="#5034ff" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="ClearSubitems for monday.com" />
+  <meta property="og:title" content="monday.com Subitems vs Connected Boards Guide" />
+  <meta property="og:description" content="Compare monday.com subitems vs connected boards for reporting, automations, permissions, and € budget rollups — and know when to use each." />
+  <meta property="og:url" content="https://dayinportugal-coder.github.io/clearsubitems-docs/monday-subitems-vs-connected-boards.html" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:creator" content="@_peterk" />
+  <meta name="twitter:title" content="monday.com Subitems vs Connected Boards Guide" />
+  <meta name="twitter:description" content="Compare monday.com subitems vs connected boards for reporting, automations, permissions, and € budget rollups — and know when to use each." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2064%2064%27%3E%3Crect%20width%3D%2764%27%20height%3D%2764%27%20rx%3D%2714%27%20fill%3D%27%235034ff%27/%3E%3Ctext%20x%3D%2732%27%20y%3D%2742%27%20font-family%3D%27system-ui%2Csans-serif%27%20font-size%3D%2726%27%20font-weight%3D%27700%27%20fill%3D%27%23ffffff%27%20text-anchor%3D%27middle%27%3ECS%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./guides.css" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"monday.com Subitems vs Connected Boards: When to Use Each","description":"Compare monday.com subitems vs connected boards for reporting, automations, permissions, and € budget rollups — and know when to use each.","datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Person","name":"Pedro Carvalho"},"publisher":{"@type":"Organization","name":"Day in Portugal"},"mainEntityOfPage":"https://dayinportugal-coder.github.io/clearsubitems-docs/monday-subitems-vs-connected-boards.html"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"When should I use subitems instead of connected boards in monday.com?","acceptedAnswer":{"@type":"Answer","text":"Use subitems when child tasks belong strictly to one parent item (one-to-many), share the same board permissions, and need to be spawned from repeatable templates—such as project deliverables, onboarding checklists, or sprint tasks."}},{"@type":"Question","name":"When are connected boards better than subitems?","acceptedAnswer":{"@type":"Answer","text":"Use connected boards when records have many-to-many relationships, need independent board-level permissions, or live as reusable entities across workflows—such as Clients linked to multiple Projects, Invoices, and Support Tickets."}},{"@type":"Question","name":"Why do teams struggle with reporting on subitems in monday.com?","acceptedAnswer":{"@type":"Answer","text":"Subitems live on a hidden child board with their own column structure. Native summary columns on the parent are Mirror columns, which limits automations and cross-board dashboard aggregations unless you write rollups into real parent columns."}},{"@type":"Question","name":"Can I combine connected boards and subitems in the same workspace?","acceptedAnswer":{"@type":"Answer","text":"Yes. The cleanest B2B architecture uses Connected Boards between Accounts and Projects, and Subitems inside Projects for deliverables. Writing subitem totals into real parent columns with ClearSubitems lets those project totals mirror cleanly up to the Accounts board."}},{"@type":"Question","name":"Can I set different permissions on subitems than on the parent item?","acceptedAnswer":{"@type":"Answer","text":"Not independently by item. Anyone who can view a parent board can generally view its subitems. If external contractors or clients must only see their own assigned records, use a separate Connected Board with board-level permissions."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pedro Carvalho Apps","item":"https://dayinportugal-coder.github.io/"},{"@type":"ListItem","position":2,"name":"ClearSubitems","item":"https://dayinportugal-coder.github.io/clearsubitems-docs/"},{"@type":"ListItem","position":3,"name":"Subitems vs Connected Boards","item":"https://dayinportugal-coder.github.io/clearsubitems-docs/monday-subitems-vs-connected-boards.html"}]}]}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="./index.html">
+      <span class="brand-mark">CS</span>
+      <span>ClearSubitems</span>
+      <span class="brand-sub">for monday.com</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary">
+      <a href="./index.html">Overview</a>
+      <a href="./how-to-use.html">How to Use</a>
+      <a href="./guides/index.html" aria-current="page">Guides</a>
+      <a href="./demo.html">Demo</a>
+      <a href="./pricing.html">Pricing</a>
+      <a href="./support.html">Support</a>
+    </nav>
+  </div>
+</header>
+<main class="container">
+  <div class="breadcrumb"><a href="https://dayinportugal-coder.github.io/">App Hub</a> / <a href="./index.html">ClearSubitems</a> / Subitems vs Connected Boards</div>
+  <span class="eyebrow">monday.com Architecture Comparison</span>
+  <h1>monday.com Subitems vs Connected Boards: When to Use Each</h1>
+  <p class="lead">Use <strong>subitems</strong> in monday.com when child tasks belong exclusively to one parent item (one-to-many) and follow a repeatable checklist. Use <strong>connected boards</strong> when records need many-to-many links, separate board permissions, or their own lifecycle across multiple teams. Most mature workspaces combine both—and write subitem rollups into real parent columns so reporting never stalls.</p>
+
+  <h2>Side-by-side comparison</h2>
+  <table>
+    <thead>
+      <tr><th>Criterion</th><th>Subitems</th><th>Connected Boards</th></tr>
+    </thead>
+    <tbody>
+      <tr><td><strong>Relationship model</strong></td><td>Strict 1-to-many (each subitem has one parent)</td><td>Many-to-many (one Client links to many Projects &amp; Invoices)</td></tr>
+      <tr><td><strong>User experience</strong></td><td>Fast inline expansion on one board; zero tab switching</td><td>Requires clicking into linked cards or switching boards</td></tr>
+      <tr><td><strong>Permissions</strong></td><td>Inherits parent board visibility</td><td>Independent board-level permissions per team or guest</td></tr>
+      <tr><td><strong>Automations</strong></td><td>Native subitem triggers exist, but summary Mirrors cannot trigger parent recipes</td><td>Native cross-board item creation, but Mirror triggers remain restricted</td></tr>
+      <tr><td><strong>Dashboards &amp; rollups</strong></td><td>Native summaries are Mirror columns; write to real parent columns via ClearSubitems for full dashboard &amp; automation support</td><td>Good for entity-level reporting; breaks when chaining Mirror-of-a-Mirror</td></tr>
+      <tr><td><strong>Templates</strong></td><td>Fast repeatable checklists with ClearSubitems JSON templates</td><td>Slower to auto-link multiple child items reliably at scale</td></tr>
+      <tr><td><strong>Best fit</strong></td><td>Project deliverables, onboarding steps, QA checklists, sprint tasks</td><td>CRM Accounts &harr; Deals, Clients &harr; Projects, Assets &harr; Tickets</td></tr>
+    </tbody>
+  </table>
+
+  <h2>Decision matrix: real B2B scenarios</h2>
+  <h3>1. Agency project delivery (€12,000–€40,000 retainers &amp; builds)</h3>
+  <p><strong>Choose Subitems.</strong> A project manager needs to expand a project row and see all 8 deliverables, owners, due dates, and logged hours in one screen. Putting every deliverable on a separate Connected Board adds constant linking friction and slows down weekly standups. To keep parent budgets accurate, follow our <a href="./monday-subitem-budget-hours-rollup.html">Subitem Budgets &amp; Hours Rollup guide</a>.</p>
+
+  <h3>2. Multi-project client accounts &amp; invoicing</h3>
+  <p><strong>Choose Connected Boards.</strong> One client (for example, an enterprise account paying €6,500/month across three workstreams) needs to link to multiple projects, support tickets, and quarterly invoices. Subitems cannot belong to two parents at once.</p>
+
+  <h3>3. External contractor or client portal boards</h3>
+  <p><strong>Choose Connected Boards.</strong> If freelance designers should only see their assigned tasks without seeing your internal € margin or other clients, isolate their work on a separate board and link it back to your internal master board.</p>
+
+  <h2>The hybrid pattern (and how to avoid the Mirror-of-a-Mirror trap)</h2>
+  <p>The cleanest monday.com workspace structure uses three layers: <strong>Accounts (Board A)</strong> &rarr; connected to <strong>Projects (Board B)</strong> &rarr; broken down into <strong>Deliverables (Subitems on Board B)</strong>.</p>
+  <p>Here is where teams usually hit a wall: if Board B uses a native subitem summary column (which is a Mirror) for <em>Total Project Spend (€)</em>, Board A <strong>cannot mirror that Mirror column</strong>. Your executive Accounts board ends up blind to actual project spend.</p>
+  <div class="callout">
+    <strong>The fix:</strong> Use ClearSubitems on Board B to write <code>SUM(Actual Cost €)</code> and <code>PERCENT_DONE</code> into <strong>real parent Numbers columns</strong> on Board B. Because those parent columns are native Numbers columns—not Mirrors—Board A can mirror and sum them across every project for that client without error.
+  </div>
+
+  <h2>Common pitfalls to avoid</h2>
+  <ul>
+    <li><strong>Over-linking connected boards:</strong> Standard monday.com plans cap the number of connected boards per board (typically 10–60 depending on tier). Keep connected boards for core entities, not granular tasks.</li>
+    <li><strong>Expecting subitems to sync parent status natively:</strong> Without rules, marking all subitems <em>Done</em> leaves the parent stuck in <em>Working on it</em>. Configure <code>all_match</code> or <code>any_match</code> rules as shown in our <a href="./monday-subitem-progress-tracking.html">Subitem Progress Tracking &amp; Status Sync guide</a>.</li>
+    <li><strong>Building deep 3-level subitem hacks:</strong> monday.com supports one level of subitems. If you genuinely need Program &rarr; Project &rarr; Task &rarr; Checklist, model Program &rarr; Project with Connected Boards and Task &rarr; Checklist with Subitems.</li>
+  </ul>
+
+  <h2>Frequently Asked Questions</h2>
+  <div class="faq-item">
+    <h3>When should I use subitems instead of connected boards in monday.com?</h3>
+    <p>Use subitems when child tasks belong strictly to one parent item, share the same board permissions, and benefit from repeatable templates—such as project deliverables or onboarding checklists.</p>
+  </div>
+  <div class="faq-item">
+    <h3>When are connected boards better than subitems?</h3>
+    <p>Use connected boards when records have many-to-many relationships, need independent permissions, or act as shared entities across departments (like Clients, Vendors, or Products).</p>
+  </div>
+  <div class="faq-item">
+    <h3>Why do teams struggle with reporting on subitems in monday.com?</h3>
+    <p>Subitems live on a separate hidden board, and native parent summaries are read-only Mirror columns. Writing subitem rollups into real parent columns removes those automation and dashboard limits.</p>
+  </div>
+  <div class="faq-item">
+    <h3>Can I combine connected boards and subitems in the same workspace?</h3>
+    <p>Yes. Connect Accounts to Projects with Connected Boards, manage deliverables as Subitems under Projects, and use ClearSubitems to write real parent totals so your Accounts board can mirror them cleanly.</p>
+  </div>
+  <div class="faq-item">
+    <h3>Can I set different permissions on subitems than on the parent item?</h3>
+    <p>Not independently per item. If external guests or contractors must not see the parent board, put their work on a separate Connected Board with its own permissions.</p>
+  </div>
+
+  <div class="cta-box">
+    <h2>Make subitems report like first-class monday.com columns</h2>
+    <p>Write SUM, AVG, MIN, MAX, COUNT, and % Done into real parent columns, sync parent-subitem statuses, and spawn repeatable templates automatically.</p>
+    <div class="cta-actions">
+      <a class="btn btn-primary" href="https://auth.monday.com/oauth2/authorize?client_id=19cf9ce48cc50324c1c4ade8d65b4d6a&response_type=install">Install ClearSubitems (14-day free trial)</a>
+      <a class="btn btn-secondary" href="./demo.html">Watch demo</a>
+      <a class="btn btn-secondary" href="./monday-subitem-rollup-without-formulas.html">Rollup guide</a>
+      <a class="btn btn-secondary" href="./index.html">App overview</a>
+    </div>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-links">
+      <a href="./index.html">Overview</a>
+      <a href="./how-to-use.html">How to Use</a>
+      <a href="./guides/index.html">Guides</a>
+      <a href="./demo.html">Demo</a>
+      <a href="./pricing.html">Pricing</a>
+      <a href="./privacy.html">Privacy</a>
+      <a href="./terms.html">Terms</a>
+      <a href="./support.html">Support</a>
+      <a href="https://dayinportugal-coder.github.io/">All B2B Apps</a>
+    </div>
+    <div>More B2B apps by Pedro Carvalho:
+      <a href="https://dayinportugal-coder.github.io/">App Hub</a> &middot;
+      <a href="https://dayinportugal-coder.github.io/clearsignoff-docs/">ClearSignOff (monday.com)</a> &middot;
+      <a href="https://dayinportugal-coder.github.io/matchledger-sheets/">MatchLedger (Google Sheets)</a>
+    </div>
+    <div>Vendor: Pedro Carvalho &middot; <a href="mailto:dayinportugal@gmail.com">dayinportugal@gmail.com</a></div>
+  </div>
+</footer>
+</body>
+</html>
